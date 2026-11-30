@@ -27,18 +27,39 @@ Naik ke Lantai Berikutnya – Jika syarat terpenuhi, kamu dapat naik dan melanju
 
 🗺️ Narasi & Dunia
 Setiap lantai berada di dimensi yang berbeda, menghadirkan perubahan drastis dalam suasana dan tantangan.
-🌫️ Contoh Narasi:
-Lantai 1:
-“Kau melangkah ke lantai pertama. Udara dipenuhi kabut tebal, seolah menyembunyikan sesuatu di kejauhan.”
-Lantai 2:
-“Kabut memudar, memperlihatkan taman batu kuno dengan simbol bercahaya di dinding.”
+Menara memiliki 100 lantai. Lantai 1–5 ditulis manual, lantai 6–100 dibuat otomatis per zona (Aula Kabut, Taman Batu Kuno, dst.).
+
+✨ Fitur
+- 🧘 Cultivate → Breakthrough → Get Stat → naik lantai (syarat stat ditampilkan di panel lantai)
+- 🎁 Bonus hadiah saat Get Stat (peluang naik seiring LUCK)
+- 📦 Peti event di 12 lantai acak (berbeda tiap permainan baru; Lantai 5 tetap peti spesial)
+- 🏪 Toko otomatis terbuka tiap 10 lantai, dibayar dengan 💎 Batu Roh
+- 🎒 Inventory: pil dan hadiah dipakai manual, termasuk 🎯 Pil Penguat Pilihan (pilih stat sendiri)
+- 💾 Auto-save (localStorage) dan Reincarnation (reset)
+- 📱 Tampilan responsif untuk HP
+
+📁 Struktur File
+- index.html – tampilan
+- style.css – gaya
+- data.js – SEMUA konten & angka: CONFIG, lantai, ITEMS, tabel hadiah, isi toko
+- script.js – logika game (state, render, aksi, save/load)
+
+🛠️ Cara Mengembangkan
+- Tambah/ubah item: edit katalog `ITEMS` di data.js, lalu masukkan id-nya ke `BONUS_REWARDS`, `CHEST_REWARDS`, atau `SHOP_ITEMS`.
+- Atur jumlah peti event, jarak toko, peluang bonus: edit `CONFIG` di data.js.
+- Tambah narasi lantai tertentu: edit `HANDMADE_FLOORS` di data.js.
+- Efek item baru: tambah `type` baru di `applyEffect()` (script.js).
 
 🚧 Status Pengembangan/Ongoing
 ✅ Core gameplay
 ✅ Progress visual & animasi
 ✅ Sistem penyimpanan (save/load)
-✅ Narasi per lantai
-✅ UI/UX polish
+✅ Narasi per lantai (100 lantai)
+✅ Peti event, toko, dan inventory
+⬜ Realm bernama & kesulitan yang naik
+⬜ Combat / boss
+⬜ Reincarnation dengan bonus permanen
+⬜ Equipment
 
 🤝 Kontribusi
 Terbuka untuk kontribusi!

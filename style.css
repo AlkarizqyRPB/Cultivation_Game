@@ -44,6 +44,8 @@ body {
 
 .floor-list {
   list-style: none;
+  max-height: 70vh;
+  overflow-y: auto;
 }
 
 .floor {
@@ -139,14 +141,15 @@ body {
 }
 
 .reward {
+  display: none; /* default hidden, ditampilkan lewat JS di lantai peti */
   margin-top: 20px;
   text-align: center;
 }
 
 .chest {
-  width: 50px;
-  height: 50px;
-  background: goldenrod;
+  width: 100px;
+  height: 100px;
+  background: goldenrod center / cover no-repeat;
   margin: 10px auto;
   border-radius: 6px;
   box-shadow: inset 0 0 10px #000;
@@ -244,14 +247,68 @@ body {
   transition: box-shadow 0.3s ease-in-out;
 }
 
-.reward {
-  display: none; /* default hidden */
-  text-align: center;
-  margin-top: 20px;
+
+/* ---- Tambahan refactor ---- */
+.floor.locked {
+  opacity: 0.5;
+  cursor: default;
+  font-style: italic;
 }
-.chest {
-  width: 100px;
-  height: 100px;
-  background-size: cover;
-  margin: 10px auto;
+
+#floor-req {
+  color: #ffa500;
+  font-size: 0.95rem;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+p#dialog-text{white-space:pre-line;}
+
+/* ---- Toko (popup bawah) ---- */
+.shop-popup {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  width: min(720px, 100%);
+  max-height: 60vh;
+  overflow-y: auto;
+  padding: 16px 16px calc(16px + env(safe-area-inset-bottom, 0px));
+  background: #1e1e1e;
+  border: 1px solid #ffa500;
+  border-bottom: none;
+  border-radius: 14px 14px 0 0;
+  box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.6);
+  transform: translate(-50%, 110%);
+  transition: transform 0.35s ease;
+  z-index: 50;
+}
+.shop-popup.open { transform: translate(-50%, 0); }
+.shop-header { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.shop-header h3 { flex: 1; color: #ffa500; }
+.shop-item {
+  display: flex; align-items: center; gap: 12px;
+  background: #2a2a2a; border-radius: 10px; padding: 10px 12px; margin-bottom: 8px;
+}
+.shop-icon { font-size: 1.6rem; }
+.shop-info { flex: 1; display: flex; flex-direction: column; }
+.shop-info small { color: #aaa; }
+#shop-msg { margin-top: 8px; color: #c7f9cc; font-style: italic; min-height: 1.2em; }
+
+/* ---- Inventory ---- */
+.inventory { margin-top: 20px; background: #2a2a2a; padding: 15px; border-radius: 10px; }
+.inventory h3 { margin-bottom: 10px; color: #ffa500; }
+.inv-item { display: flex; align-items: center; gap: 12px; background: #1e1e1e; border-radius: 10px; padding: 8px 12px; margin-bottom: 8px; }
+.inv-item em { color: #60efff; font-style: normal; }
+.inv-choose { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: -2px 0 10px; padding: 8px 12px; background: #1e1e1e; border: 1px dashed #ffa500; border-radius: 10px; }
+.inv-choose small { width: 100%; color: #ffa500; }
+.inv-empty { color: #888; font-style: italic; }
+
+/* ---- Responsif (HP & tablet) ---- */
+@media (max-width: 900px) {
+  body { align-items: flex-start; padding: 12px 0 90px; }
+  .container { grid-template-columns: 1fr; gap: 14px; }
+  .floor-list { max-height: 30vh; }
+  .shop-popup { max-height: 70vh; }
 }

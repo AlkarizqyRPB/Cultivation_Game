@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Cultivation Tower - game idle-RPG kultivasi berbasis web. Naiki 100 lantai menara kuno." />
     <title>Cultivation Tower</title>
     <link rel="stylesheet" href="style.css" />
   </head>
@@ -11,14 +12,7 @@
       <!-- Sidebar Progression -->
       <aside class="sidebar">
         <h2>Progression</h2>
-        <ul class="floor-list">
-          <li class="floor active">Floor 1</li>
-          <li class="floor">Floor 2</li>
-          <li class="floor">Floor 3</li>
-          <li class="floor">Floor 4</li>
-          <li class="floor">Floor 5</li>
-          <li class="floor">Ongoing...</li>
-        </ul>
+        <ul class="floor-list" id="floor-list"></ul>
       </aside>
 
       <!-- Main Cultivation Panel -->
@@ -54,7 +48,13 @@
           <p>DEF: <span id="stat-def">0</span></p>
           <p>LUCK: <span id="stat-luck">0</span></p>
           <p>CHARM: <span id="stat-charm">0</span></p>
+          <p>💎 SPIRIT STONES: <span id="stat-stones">0</span></p>
           <button id="get-stat-btn" class="btn">Get Stat</button>
+        </div>
+
+        <div class="inventory">
+          <h3>🎒 Inventory</h3>
+          <div id="inventory-list"></div>
         </div>
       </main>
 
@@ -73,6 +73,8 @@
         <br />
         <hr />
         <br />
+        <p id="floor-req"></p>
+        <br />
         <p id="floor-dialog-text">
             Setiap lantai menyimpan tantangan dan rahasia baru...
         </p>
@@ -80,6 +82,7 @@
         <hr />
         <br />
         <button class="btn check-btn">Next Floor</button>
+        <button id="open-shop-btn" class="btn" style="display: none">🏪 Buka Toko</button>
         <p id="rewardJdl">Reward Chest</p>
         <div class="reward">
           <div class="chest"></div>
@@ -88,6 +91,18 @@
       </section>
     </div>
 
+    <!-- Toko (popup bawah) -->
+    <div id="shop-popup" class="shop-popup" aria-live="polite">
+      <div class="shop-header">
+        <h3 id="shop-title">🏪 Toko</h3>
+        <span>💎 <b id="shop-stones">0</b></span>
+        <button id="shop-close" class="btn" aria-label="Tutup toko">✕</button>
+      </div>
+      <div id="shop-list"></div>
+      <p id="shop-msg"></p>
+    </div>
+
+    <script src="data.js"></script>
     <script src="script.js"></script>
   </body>
 </html>
