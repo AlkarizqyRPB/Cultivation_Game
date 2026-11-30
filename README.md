@@ -65,6 +65,6 @@ Menara memiliki 100 lantai. Lantai 1–5 ditulis manual, lantai 6–100 dibuat o
 Terbuka untuk kontribusi!
 Jika kamu tertarik mengembangkan lebih lanjut, menulis narasi tambahan, atau menambahkan sistem baru (seperti equipment atau alur quest).
 
-Here if you wanna try :
+Here if you wanna try : https://alkarizqyrpb.github.io/Cultivation_Game/
 🌟 Tujuan Utama
 Naik ke lantai 100 dan ungkap misteri yang tersembunyi di puncak menara... atau temukan sesuatu yang jauh lebih besar.
